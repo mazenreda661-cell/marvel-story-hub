@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Cinematic Universe | The Complete Saga & Interactive Encyclopedia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --marvel-red: #e62429;
+            --marvel-dark-red: #991115;
+            --bg-primary: #0b0c10;
+            --bg-secondary: #14161f;
+            --bg-card: #1c1f2b;
+            --accent-gold: #f5c518;
+            --text-light: #f8f9fa;
+            --text-muted: #9aa0b4;
+            --space-stone: #2b7de9;
+            --mind-stone: #f5c518;
+            --reality-stone: #e62429;
+            --power-stone: #9b30ff;
+            --time-stone: #2ecc71;
+            --soul-stone: #e67e22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-light);
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--marvel-red), var(--accent-gold));
+            width: 0%;
+            z-index: 2000;
+            transition: width 0.15s ease-out;
+        }
+
+        header {
+            background: rgba(11, 12, 16, 0.95);
+            border-bottom: 2px solid var(--marvel-red);
+            padding: 16px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            background-color: var(--marvel-red);
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            padding: 2px 14px;
+            border-radius: 3px;
+            box-shadow: 0 0 20px rgba(230, 36, 41, 0.5);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--marvel-red);
+        }
+
+        .hero {
+            min-height: 88vh;
+            background: radial-gradient(circle at 50% 40%, rgba(230, 36, 41, 0.25) 0%, var(--bg-primary) 75%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid #232736;
+        }
+
+        .hero-tag {
+            background: rgba(245, 197, 24, 0.15);
+            color: var(--accent-gold);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(245, 197, 24, 0.4);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            max-width: 900px;
+        }
+
+        .hero h1 span {
+            color: var(--marvel-red);
+        }
+
+        .hero p {
+            max-width: 780px;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+        }
+
+        .stat-item span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background-color: var(--marvel-red);
+            color: white;
+            padding: 14px 36px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--marvel-dark-red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(230, 36, 41, 0.4);
+        }
+
+        section {
+            padding: 90px 7%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .section-header .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--marvel-red);
+            margin: 0 auto 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .stones-section {
+            background-color: var(--bg-secondary);
+        }
+
+        .stones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .stone-card {
+            background: var(--bg-card);
+            padding: 28px;
+            border-radius: 10px;
+            border-top: 4px solid #555;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stone-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .stone-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stone-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .controls-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 1px solid #33394f;
+            background: var(--bg-card);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--marvel-red);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid #2e3346;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--marvel-red);
+            border-color: var(--marvel-red);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(180deg, var(--marvel-red), var(--accent-gold), var(--marvel-red));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 20px 45px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item.left {
+            left: 0;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--accent-gold);
+            border: 4px solid var(--marvel-red);
+            top: 32px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .timeline-item.left::after {
+            right: -10px;
+        }
+
+        .timeline-item.right::after {
+            left: -10px;
+        }
+
+        .event-card {
+            background: var(--bg-card);
+            padding: 28px;
+            border-radius: 10px;
+            border-left: 4px solid var(--marvel-red);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s;
+        }
+
+        .event-card:hover {
+            transform: scale(1.02);
+        }
+
+        .phase-pill {
+            display: inline-block;
+            background: rgba(230, 36, 41, 0.18);
+            color: var(--marvel-red);
+            padding: 3px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .event-year {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .event-card h3 {
+            font-size: 1.55rem;
+            margin-bottom: 12px;
+        }
+
+        .event-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 18px;
+        }
+
+        .read-more-btn {
+            background: transparent;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 8px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .read-more-btn:hover {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+        }
+
+        .characters-section {
+            background-color: var(--bg-secondary);
+        }
+
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        .char-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 10px;
+            border-bottom: 3px solid var(--accent-gold);
+            transition: transform 0.3s;
+        }
+
+        .char-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .char-role {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .char-card h3 {
+            font-size: 1.45rem;
+            margin: 5px 0 10px;
+            color: #ffffff;
+        }
+
+        .char-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .quiz-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #2e3346;
+        }
+
+        .quiz-question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            background: var(--bg-secondary);
+            border: 1px solid #33394f;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.25s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .quiz-option.correct {
+            background: rgba(46, 204, 113, 0.2);
+            border-color: #2ecc71;
+        }
+
+        .quiz-option.wrong {
+            background-color: rgba(230, 36, 41, 0.2);
+            border-color: var(--marvel-red);
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 720px;
+            width: 100%;
+            border: 2px solid var(--marvel-red);
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 22px;
+            font-size: 2rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: var(--marvel-red);
+        }
+
+        footer {
+            background: #07080b;
+            padding: 35px 20px;
+            text-align: center;
+            border-top: 1px solid #1f2330;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media screen and (max-width: 768px) {
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 55px; padding-right: 15px; }
+            .timeline-item.left, .timeline-item.right { left: 0; }
+            .timeline-item.left::after, .timeline-item.right::after { left: 10px; }
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    
+    <header>
+        <div class="logo">MCU ARCHIVES</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#stones">Infinity Stones</a></li>
+                <li><a href="#timeline">Complete Timeline</a></li>
+                <li><a href="#characters">Heroes & Villains</a></li>
+                <li><a href="#quiz">Trivia Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <span class="hero-tag">THE INFINITY & MULTIVERSE SAGAS</span>
+        <h1>The Complete Story of the <span>Marvel</span> Cinematic Universe</h1>
+        <p>
+            Explore the entire interconnected narrative of Earth's Mightiest Heroes—from the creation of the six Infinity Stones at the dawn of time, the formation of the Avengers, the catastrophic Snap of Thanos, to the shattering of the Multiverse.
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <h3>6</h3>
+                <span>Infinity Stones</span>
+            </div>
+            <div class="stat-item">
+                <h3>5+</h3>
+                <span>Cinematic Phases</span>
+            </div>
+            <div class="stat-item">
+                <h3>14,000,605</h3>
+                <span>Possible Futures</span>
+            </div>
+        </div>
+        <a href="#timeline" class="btn-primary">Explore Full Timeline</a>
+    </section>
+
+    <section class="stones-section" id="stones">
+        <div class="section-header">
+            <h2>The Six Infinity Stones</h2>
+            <div class="underline"></div>
+            <p>
+                Before creation itself, there existed six singularities. Then the universe exploded into existence, and the remnants of these systems were forged into concentrated ingots: The Infinity Stones.
+            </p>
+        </div>
+        <div class="stones-grid">
+            <div class="stone-card" style="border-color: var(--space-stone);">
+                <span class="stone-meta" style="color: var(--space-stone);">CONTAINER: THE TESSERACT</span>
+                <h3>Space Stone</h3>
+                <p>
+                    Grants the user absolute control over space itself, allowing instantaneous teleportation across any point in the universe and opening wormholes between dimensions. Guarded on Earth for centuries.
+                </p>
+            </div>
+            <div class="stone-card" style="border-color: var(--mind-stone);">
+                <span class="stone-meta" style="color: var(--mind-stone);">CONTAINER: LOKI'S SCEPTER / VISION</span>
+                <h3>Mind Stone</h3>
+                <p>
+                    Amplifies mental capabilities, grants control over the minds of others, and can bestow sentience upon artificial beings. Used by Tony Stark to create Ultron and later gave life to Vision.
+                </p>
+            </div>
+            <div class="stone-card" style="border-color: var(--reality-stone);">
+                <span class="stone-meta" style="color: var(--reality-stone);">CONTAINER: THE AETHER</span>
+                <h3>Reality Stone</h3>
+                <p>Capable of bending the laws of physics and reshaping reality into dark matter. Originally manifested as a fluid parasitic force known as the Aether, hidden by Asgardians.</p>
+            </div>
+            <div class="stone-card" style="border-color: var(--power-stone);">
+                <span class="stone-meta" style="color: var(--power-stone);">CONTAINER: THE ORB</span>
+                <h3>Power Stone</h3>
+                <p>Harnesses raw cosmic destructive energy capable of obliterating entire civilizations and planets upon contact. Stored inside an ancient Orb on the abandoned planet Morag.</p>
+            </div>
+            <div class="stone-card" style="border-color: var(--time-stone);">
+                <span class="stone-meta" style="color: var(--time-stone);">CONTAINER: EYE OF AGAMOTTO</span>
+                <h3>Time Stone</h3>
+                <p>Allows the wielder to reverse, fast-forward, pause, or trap targets in endless temporal loops. Protected at Kamar-Taj by the Masters of the Mystic Arts and Doctor Strange.</p>
+            </div>
+            <div class="stone-card" style="border-color: var(--soul-stone);">
+                <span class="stone-meta" style="color: var(--soul-stone);">LOCATION: VORMIR</span>
+                <h3>Soul Stone</h3>
+                <p>The most mysterious and isolated of the six. Commands life and death itself, demanding an irreversible sacrifice: the wielder must lose that which they love—"a soul for a soul."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline">
+        <div class="section-header">
+            <h2>Chronological Story Timeline</h2>
+            <div class="underline"></div>
+            <p>Filter by phase or search for any major event, hero, or villain across the entire MCU history.</p>
+        </div>
+        <div class="controls-wrapper">
+            <input type="text" id="searchInput" class="search-box" placeholder="Search events (e.g., Thanos, Civil War, Stark, Loki)..." onkeyup="handleSearch()">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterEvents('all', this)">All Phases</button>
+                <button class="filter-btn" onclick="filterEvents('phase1', this)">Phase 1: Avengers Assembled</button>
+                <button class="filter-btn" onclick="filterEvents('phase2', this)">Phase 2: Age of Expansion</button>
+                <button class="filter-btn" onclick="filterEvents('phase3', this)">Phase 3: Infinity War</button>
+                <button class="filter-btn" onclick="filterEvents('phase4', this)">Phase 4: The Multiverse</button>
+                <button class="filter-btn" onclick="filterEvents('phase5', this)">Phase 5: Kang & Incursions</button>
+            </div> 
+        </div>
+        <div class="timeline" id="timeline-container"></div>
+    </section>
+
+    <section class="characters-section" id="characters">
+        <div class="section-header">
+            <h2>Architects of the Saga</h2>
+            <div class="underline"></div>
+            <p>The legendary heroes and formidable villains whose choices shaped the fate of the universe.</p>
+        </div>
+        <div class="characters-grid">
+            <div class="char-card">
+                <span class="char-role">The Genius Billionaire</span>
+                <h3>Tony Stark / Iron Man</h3>
+                <p>Started as a self-centered weapons manufacturer and evolved into Earth's greatest defender, ultimately sacrificing his life with the Nano Gauntlet to wipe out Thanos' army.</p>
+            </div>
+            <div class="char-card">
+                <span class="char-role">The First Avenger</span>
+                <h3>Steve Rogers / Captain America</h3>
+                <p>A frail boy from Brooklyn enhanced into a super-soldier during WWII. He stood as the moral compass of the Avengers before returning the Infinity Stones and living a peaceful life.</p>
+            </div>
+            <div class="char-card">
+                <span class="char-role">God of Thunder</span>
+                <h3>Thor Odinson</h3>
+                <p>Prince of Asgard who suffered immense loss—his parents, brother, hammer, and homeworld—yet forged Stormbreaker and fought on the frontlines of every cosmic war.</p>
+            </div>
+            <div class="char-card">
+                <span class="char-role">The Mad Titan</span>
+                <h3>Thanos</h3>
+                <p>A warlord from Titan obsessed with saving the universe from overpopulation by erasing half of all living creatures. He succeeded in Infinity War before being undone five years later.</p>
+            </div>
+            <div class="char-card">
+                <span class="char-role">Master of the Mystic Arts</span>
+                <h3>Doctor Stephen Strange</h3>
+                <p>An arrogant neurosurgeon whose hands were ruined in a crash, leading him to Kamar-Taj. He viewed 14,000,605 futures to guide the Avengers toward the single timeline where they win.</p>
+            </div>
+            <div class="char-card">
+                <span class="char-role">The Scarlet Witch</span>
+                <h3>Wanda Maximoff</h3>
+                <p>Empowered by the Mind Stone, Wanda endured unimaginable grief after losing Vision, awakening her Chaos Magic and becoming one of the most powerful beings in the Multiverse.</p>
+            </div>
+            <div class="char-card">
+                <span class="char-role">Master Assassin</span>
+                <h3>Natasha Romanoff / Black Widow</h3>
+                <p>Trained in the Red Room, she found redemption and family within the Avengers, giving her life on Vormir so Clint Barton could retrieve the Soul Stone.</p>
+            </div>
+            <div class="char-card">
+                <span class="char-role">The Friendly Neighborhood Hero</span>
+                <h3>Peter Parker / Spider-Man</h3>
+                <p>Mentored by Tony Stark, Peter faced cosmic threats and multiverse villains, ultimately choosing to let Doctor Strange erase everyone's memory of his identity to save reality.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <div class="section-header">
+            <h2>Test Your MCU Knowledge</h2>
+            <div class="underline"></div>
+            <p>Answer these trivia questions to prove you know the complete Marvel storyline.</p>
+        </div>
+        <div class="quiz-container">
+            <div id="quiz-body">
+                <div class="quiz-question" id="question-text">Loading question...</div>
+                <div class="quiz-options" id="options-container"></div>
+                <div class="quiz-footer">
+                    <span id="quiz-progress" style="color: var(--text-muted);">Question 1 of 5</span>
+                    <button class="btn-primary" id="next-btn" style="padding: 10px 24px; font-size: 0.95rem; display: none;" onclick="nextQuestion()">Next Question</button>
+                </div>
+            </div>
+            <div id="quiz-result" style="display: none; text-align: center;">
+                <h3 style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 15px;">Quiz Completed!</h3>
+                <p id="score-text" style="font-size: 1.2rem; margin-bottom: 25px;"></p>
+                <button class="btn-primary" onclick="restartQuiz()">Play Again</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="storyModal" class="modal">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <span id="modalPhase" class="phase-pill"></span>
+            <h2 id="modalTitle" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 15px;"></h2>
+            <p id="modalStory" style="color: #e2e6f0; font-size: 1.05rem; margin-bottom: 20px;"></p>
+            <div style="background: rgba(255, 255, 255, 0.05); padding: 16px; border-radius: 8px; border-left: 3px solid var(--marvel-red);">
+                <strong style="color: var(--marvel-red); text-transform: uppercase; font-size: 0.9rem;">Universe Impact:</strong>
+                <p id="modalImpact" style="color: var(--text-muted); margin-top: 6px; font-size: 0.95rem;"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Marvel Cinematic Universe Interactive Encyclopedia | Built for Hack Club Phantom</p>
+    </footer>
+
+    <script>
+        const mcuTimelineData = [
+            {
+                phase: "phase1",
+                phaseLabel: "Phase 1",
+                year: "1943 - 1945 (World War II)",
+                title: "Captain America: The First Avenger",
+                summary: "Steve Rogers becomes a super-soldier to stop HYDRA and Red Skull from weaponizing the Tesseract.",
+                fullStory: "Rejected from military service due to his frail physique, Steve Rogers volunteers for Project Rebirth and becomes Captain America. Alongside Peggy Carter and Bucky Barnes, he battles Johann Schmidt (Red Skull), the leader of HYDRA, who harnesses the cosmic power of the Tesseract (Space Stone). To prevent bombs from hitting major cities, Steve crashes Red Skull's plane into the Arctic ice, remaining frozen for nearly 70 years.",
+                impact: "Led to the founding of S.H.I.E.L.D. and introduced the Space Stone to modern Earth."
+            },
+            {
+                phase: "phase1",
+                phaseLabel: "Phase 1",
+                year: "2008",
+                title: "Iron Man: The Birth of a Hero",
+                summary: "Kidnapped in Afghanistan, Tony Stark builds a powered suit of armor and publicly declares himself Iron Man.",
+                fullStory: "Genius industrialist Tony Stark is ambushed by the Ten Rings terrorist group and suffers critical shrapnel wounds near his heart. With help from Ho Yinsen, he builds a miniaturized Arc Reactor and an armored suit to escape. Returning to America, Stark shuts down Stark Industries' weapons division, refines his Mark III armor, defeats his treacherous mentor Obadiah Stane, and shocks the world by announcing: 'I am Iron Man.'",
+                impact: "Prompted S.H.I.E.L.D. Director Nick Fury to approach Stark about the Avengers Initiative."
+            },
+            {
+                phase: "phase1",
+                phaseLabel: "Phase 1",
+                year: "2011",
+                title: "Thor & The Battle for Asgard",
+                summary: "Cast out to Earth by Odin, Thor learns humility while his adoptive brother Loki plots to seize the throne.",
+                fullStory: "Thor's arrogance reignites an ancient war with the Frost Giants of Jotunheim. Odin strips him of his powers and banishes him to New Mexico alongside his enchanted hammer Mjolnir. While Thor bonds with astrophysicist Jane Foster and learns selflessness, Loki discovers his Frost Giant heritage and sends the Destroyer to kill Thor. Thor proves his worthiness, regains his power, and shatters the Bifrost bridge to save Jotunheim.",
+                impact: "Introduced cosmic realms, Asgardian lore, and Loki as Earth's first major extraterrestrial threat."
+            },
+            {
+                phase: "phase1",
+                phaseLabel: "Phase 1",
+                year: "2012",
+                title: "The Avengers: Battle of New York",
+                summary: "Loki invades Earth with the Chitauri army, forcing six extraordinary heroes to unite for the first time.",
+                fullStory: "Having struck a secret deal with Thanos, Loki steals the Tesseract and uses its energy to open a wormhole above Manhattan. Nick Fury assembles Iron Man, Captain America, Thor, Hulk, Black Widow, and Hawkeye. Initially divided by conflicting egos, the death of Agent Phil Coulson unites them. They repel the Chitauri invasion, Iron Man redirects a nuclear missile into the alien mothership, and Thor returns Loki and the Tesseract to Asgard.",
+                impact: "Proved the Avengers could defend Earth together and revealed Thanos in the shadows."
+            },
+            {
+                phase: "phase2",
+                phaseLabel: "Phase 2",
+                year: "2014",
+                title: "Captain America: The Winter Soldier",
+                summary: "Steve Rogers uncovers a decades-old HYDRA conspiracy inside S.H.I.E.L.D. and faces his brainwashed friend Bucky.",
+                fullStory: "Working for S.H.I.E.L.D., Steve Rogers and Natasha Romanoff discover that HYDRA has secretly infiltrated the agency since World War II and plans to use Project Insight's Helicarriers to eliminate millions of potential threats. Standing in their way is the Winter Soldier—revealed to be Bucky Barnes, alive and brainwashed by HYDRA. Steve destroys the Helicarriers and brings down S.H.I.E.L.D. to expose HYDRA.",
+                impact: "Dismantled S.H.I.E.L.D. globally and freed HYDRA test subjects Wanda and Pietro Maximoff."
+            },
+            {
+                phase: "phase2",
+                phaseLabel: "Phase 2",
+                year: "2014",
+                title: "Guardians of the Galaxy",
+                summary: "A ragtag group of cosmic misfits band together to stop Ronan the Accuser from destroying Xandar with the Power Stone.",
+                fullStory: "Interstellar outlaw Peter Quill (Star-Lord) steals a mysterious Orb on Morag, becoming the target of Gamora, Rocket, Groot, and Drax. Escaping prison together, they learn the Orb houses the Power Stone, which Kree fanatic Ronan plans to use to annihilate Xandar after betraying Thanos. By linking hands to share the stone's lethal energy, the Guardians destroy Ronan and entrust the stone to the Nova Corps.",
+                impact: "Explained the origin of all six Infinity Stones and introduced Thanos' adopted daughters Gamora and Nebula."
+            },
+            {
+                phase: "phase2",
+                phaseLabel: "Phase 2",
+                year: "2015",
+                title: "Avengers: Age of Ultron",
+                summary: "Tony Stark's global defense AI goes rogue, concluding that humanity must be extinct to achieve peace.",
+                fullStory: "Using the Mind Stone from Loki's scepter, Tony Stark and Bruce Banner create the Ultron peacekeeping program. However, Ultron achieves sentience, decides humans are Earth's greatest threat, and builds an army of drones. Allied initially with Wanda and Pietro Maximoff, Ultron lifts the city of Sokovia into the sky to trigger a global extinction event. The Avengers create Vision with the Mind Stone and destroy Ultron, though Sokovia is devastated.",
+                impact: "Added Vision and Wanda to the Avengers, while Sokovia's destruction sparked global demands for superhero oversight."
+            },
+            {
+                phase: "phase3",
+                phaseLabel: "Phase 3",
+                year: "2016",
+                title: "Captain America: Civil War",
+                summary: "The Sokovia Accords and a frame-up of Bucky Barnes fracture the Avengers into two warring factions.",
+                fullStory: "Following collateral damage in Lagos, the United Nations passes the Sokovia Accords to regulate the Avengers. Tony Stark supports oversight out of guilt, while Steve Rogers refuses to surrender their autonomy. When Helmut Zemo frames Bucky Barnes for a bombing that kills King T'Chaka of Wakanda, Steve goes rogue to protect his friend. Zemo later reveals to Stark that a brainwashed Bucky murdered Tony's parents, leading to a brutal duel that shatters the team.",
+                impact: "Left the Avengers divided and weakened right before Thanos began his quest, while introducing Spider-Man and Black Panther."
+            },
+            {
+                phase: "phase3",
+                phaseLabel: "Phase 3",
+                year: "2017",
+                title: "Thor: Ragnarok",
+                summary: "Odin's death unleashes Hela, Goddess of Death, forcing Thor to trigger Ragnarok and destroy Asgard.",
+                fullStory: "Upon Odin's passing, his firstborn daughter Hela breaks free from imprisonment, shatters Mjolnir, and conquers Asgard. Stranded on the garbage planet Sakaar, Thor reunites with Hulk and Valkyrie. Returning home, Thor realizes Hela draws limitless power from Asgard itself. He instructs Loki to place Surtur's crown into the Eternal Flame, unleashing the fire demon to destroy Asgard and Hela while the surviving Asgardians flee aboard a starship.",
+                impact: "Asgard's refugee ship was immediately intercepted in deep space by Thanos' warship, Sanctuary II."
+            },
+            {
+                phase: "phase3",
+                phaseLabel: "Phase 3",
+                year: "2018",
+                title: "Avengers: Infinity War",
+                summary: "Thanos launches a relentless crusade to collect all six Infinity Stones and wipes out half of all life.",
+                fullStory: "Thanos decimates Xandar for the Power Stone, kills Loki aboard the Asgardian ship for the Space Stone, extracts the Reality Stone from the Collector, sacrifices Gamora on Vormir for the Soul Stone, and wins the Time Stone from Doctor Strange on Titan. Arriving in Wakanda, Thanos overpowers Earth's defenders, rips the Mind Stone from Vision's forehead, survives a direct blow from Thor's Stormbreaker, and snaps his fingers—turning half of all living beings into dust.",
+                impact: "The heroes' greatest defeat, plunging the universe into five years of grief and chaos."
+            },
+            {
+                phase: "phase3",
+                phaseLabel: "Phase 3",
+                year: "2023",
+                title: "Avengers: Endgame",
+                summary: "The surviving Avengers execute a 'Time Heist' to undo the Snap, culminating in Tony Stark's ultimate sacrifice.",
+                fullStory: "Five years after the Blip, Scott Lang escapes the Quantum Realm and proposes using Pym Particles to travel back in time and borrow the Infinity Stones. Despite Natasha Romanoff sacrificing herself on Vormir for the Soul Stone, the team succeeds and Bruce Banner snaps everyone back to life. However, a 2014 version of Thanos travels to the present to destroy the entire universe. In a massive final battle, every resurrected hero joins the fight, and Tony Stark steals the stones to snap Thanos' forces away—dying from the cosmic radiation.",
+                impact: "Concluded the 22-film Infinity Saga, marking the end of Iron Man and Captain America's eras."
+            },
+            {
+                phase: "phase4",
+                phaseLabel: "Phase 4",
+                year: "2023 - 2024",
+                title: "The Multiverse Unleashed",
+                summary: "Sylvie kills He Who Remains and Doctor Strange's botched spell cracks open alternate realities.",
+                fullStory: "Grief-stricken over Vision, Wanda Maximoff enslaves Westview in a sitcom reality before claiming the Darkhold and embracing her destiny as the Scarlet Witch. Meanwhile, at the Citadel at the End of Time, a Loki variant named Sylvie kills He Who Remains, causing the Sacred Timeline to branch infinitely. Soon after, Doctor Strange attempts to make the world forget Peter Parker is Spider-Man, accidentally pulling villains and alternate Spider-Men from parallel universes into their world.",
+                impact: "Initiated the Multiverse Saga and introduced Kang variants and dimensional Incursions."
+            },
+            {
+                phase: "phase5",
+                phaseLabel: "Phase 5",
+                year: "2025 - 2026",
+                title: "Quantum Wars & Multiversal Collisions",
+                summary: "Heroes battle Kang the Conqueror in the Quantum Realm as timelines edge closer to total collapse.",
+                fullStory: "Scott Lang and his family are pulled into the Quantum Realm, where they confront an exiled, ruthless variant of Kang the Conqueror. Across the cosmos, the Guardians of the Galaxy embark on one final mission to save Rocket's life from the High Evolutionary before passing the torch to a new roster. Meanwhile, anchor beings and variants collide across dying timelines, setting the stage for Secret Wars.",
+                impact: "Escalated the multiversal crisis toward a final battle for the survival of all realities."
+            }
+        ];
+
+        const quizData = [
+            {
+                question: "Which Infinity Stone was hidden inside Loki's Scepter?",
+                options: ["Space Stone", "Mind Stone", "Reality Stone", "Soul Stone"],
+                answer: 1
+            },
+            {
+                question: "How many possible futures did Doctor Strange view on Titan in Infinity War?",
+                options: ["1,000,000", "14,000,605", "7,500,200", "616,000"],
+                answer: 1
+            },
+            {
+                question: "On which planet was the Soul Stone hidden?",
+                options: ["Morag", "Xandar", "Vormir", "Sakaar"],
+                answer: 2
+            },
+            {
+                question: "What is the name of the axe forged for Thor in Nidavellir?",
+                options: ["Mjolnir", "Gungnir", "Stormbreaker", "Hofund"],
+                answer: 2
+            },
+            {
+                question: "Who escaped the Quantum Realm after five years and proposed the Time Heist?",
+                options: ["Clint Barton", "Scott Lang", "Bruce Banner", "Stephen Strange"],
+                answer: 1
+            }
+        ];
+
+        let currentPhase = "all";
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderTimeline() {
+            const container = document.getElementById("timeline-container");
+            const searchQuery = document.getElementById("searchInput").value.toLowerCase();
+            container.innerHTML = "";
+
+            const filteredData = mcuTimelineData.filter(item => {
+                const matchesPhase = currentPhase === "all" || item.phase === currentPhase;
+                const matchesSearch = item.title.toLowerCase().includes(searchQuery) ||
+                                      item.summary.toLowerCase().includes(searchQuery) ||
+                                      item.fullStory.toLowerCase().includes(searchQuery);
+                return matchesPhase && matchesSearch;
+            });
+
+            if (filteredData.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 40px;">No MCU events found matching your search.</p>`;
+                return;
+            }
+
+            filteredData.forEach((event, index) => {
+                const alignment = index % 2 === 0 ? "left" : "right";
+                const originalIndex = mcuTimelineData.indexOf(event);
+
+                const cardHTML = `
+                    <div class="timeline-item ${alignment}">
+                        <div class="event-card">
+                            <span class="phase-pill">${event.phaseLabel}</span>
+                            <span class="event-year">${event.year}</span>
+                            <h3>${event.title}</h3>
+                            <p>${event.summary}</p>
+                            <button class="read-more-btn" onclick="openModal(${originalIndex})">Read Full Chapter</button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        function filterEvents(phase, btnElement) {
+            currentPhase = phase;
+            document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+            btnElement.classList.add("active");
+            renderTimeline();
+        }
+
+        function handleSearch() {
+            renderTimeline();
+        }
+
+        function openModal(index) {
+            const event = mcuTimelineData[index];
+            document.getElementById("modalPhase").innerText = `${event.phaseLabel} • ${event.year}`;
+            document.getElementById("modalTitle").innerText = event.title;
+            document.getElementById("modalStory").innerText = event.fullStory;
+            document.getElementById("modalImpact").innerText = event.impact;
+            document.getElementById("storyModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("storyModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById("storyModal");
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+
+        function loadQuestion() {
+            answered = false;
+            document.getElementById("next-btn").style.display = "none";
+            const q = quizData[currentQuestionIdx];
+            document.getElementById("question-text").innerText = q.question;
+            document.getElementById("quiz-progress").innerText = `Question ${currentQuestionIdx + 1} of ${quizData.length}`;
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "quiz-option";
+                btn.innerText = opt;
+                btn.onclick = () => selectAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIdx, btnElement) {
+            if (answered) return;
+            answered = true;
+            const correctIdx = quizData[currentQuestionIdx].answer;
+            const allOptions = document.querySelectorAll(".quiz-option");
+
+            if (selectedIdx === correctIdx) {
+                btnElement.classList.add("correct");
+                score++;
+            } else {
+                btnElement.classList.add("wrong");
+                allOptions[correctIdx].classList.add("correct");
+            }
+
+            document.getElementById("next-btn").style.display = "inline-block";
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                document.getElementById("quiz-body").style.display = "none";
+                document.getElementById("quiz-result").style.display = "block";
+                document.getElementById("score-text").innerText = `You scored ${score} out of ${quizData.length}!`;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            document.getElementById("quiz-body").style.display = "block";
+            document.getElementById("quiz-result").style.display = "none";
+            loadQuestion();
+        }
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById("scroll-progress").style.width = progress + "%";
+        });
+
+        renderTimeline();
+        loadQuestion();
+    </script>
+</body>
+</html>
